@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maxola Labs · Independent iOS App Studio · Ronin, WatchTower, Pry</title>
+<meta name="description" content="Maxola Labs is an independent iOS app studio in Tampa, FL. Ronin: Samurai Shadow Blade is out now, free on iPhone. Also WatchTower, Pry, and more on the way. Native Swift, no third-party SDKs.">
+<link rel="canonical" href="https://maxolalabs.com/">
+<meta name="theme-color" content="#08070C">
+<meta name="color-scheme" content="dark">
+
+<meta property="og:site_name" content="Maxola Labs">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://maxolalabs.com/">
+<meta property="og:title" content="Maxola Labs · Independent iOS App Studio">
+<meta property="og:description" content="Ronin: Samurai Shadow Blade is out now, free on iPhone. Native iOS apps built in Swift, shipped with care.">
+<meta property="og:image" content="https://maxolalabs.com/assets/images/ronin/og-ronin.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ronin: Samurai Shadow Blade key art, a lone samurai under a red moon">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Maxola Labs · Independent iOS App Studio">
+<meta name="twitter:description" content="Ronin: Samurai Shadow Blade is out now, free on iPhone. Native iOS apps built in Swift, shipped with care.">
+<meta name="twitter:image" content="https://maxolalabs.com/assets/images/ronin/og-ronin.jpg">
+
+<link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/images/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+
+<link rel="preload" href="assets/fonts/syne.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/images/hero-poster.webp" imagesrcset="assets/images/hero-poster-640.webp 640w, assets/images/hero-poster.webp 1280w" imagesizes="100vw" fetchpriority="high">
+
+<script>
+  document.documentElement.classList.replace('no-js', 'js');
+  // Image failures don't bubble, so catch them here, before any image can fail.
+  document.addEventListener('error', function (e) {
+    var t = e.target;
+    if (t && t.tagName === 'IMG') {
+      var box = t.closest('[data-fallback]');
+      if (box) box.classList.add('is-broken');
+      t.setAttribute('aria-hidden', 'true');
+    }
+  }, true);
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://maxolalabs.com/#org",
+      "name": "Maxola Labs LLC",
+      "alternateName": "Maxola Labs",
+      "url": "https://maxolalabs.com/",
+      "logo": "https://maxolalabs.com/assets/images/icon-512.png",
+      "email": "contact@maxolalabs.com",
+      "address": { "@type": "PostalAddress", "addressLocality": "Tampa", "addressRegion": "FL", "addressCountry": "US" },
+      "sameAs": ["https://apps.apple.com/us/developer/maxola-labs-llc/id1861873095"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://maxolalabs.com/#website",
+      "url": "https://maxolalabs.com/",
+      "name": "Maxola Labs",
+      "publisher": { "@id": "https://maxolalabs.com/#org" }
+    },
+    {
+      "@type": "MobileApplication",
+      "name": "Ronin: Samurai Shadow Blade",
+      "operatingSystem": "iOS 17.0 or later",
+      "applicationCategory": "GameApplication",
+      "genre": "Action",
+      "url": "https://apps.apple.com/app/id6845735538",
+      "image": "https://maxolalabs.com/assets/images/ronin/og-ronin.jpg",
+      "description": "A hand-illustrated side-scrolling samurai brawler set in a mythic feudal Japan. Chapter 1 is free, with no ads.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "author": { "@id": "https://maxolalabs.com/#org" }
+    },
+    {
+      "@type": "MobileApplication",
+      "name": "WatchTower",
+      "operatingSystem": "iOS",
+      "applicationCategory": "FinanceApplication",
+      "url": "https://apps.apple.com/app/watchtowerhq/id6756628455",
+      "description": "Hedge fund intelligence: SEC 13F analysis, congressional trades, and corporate VC activity.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "author": { "@id": "https://maxolalabs.com/#org" }
+    },
+    {
+      "@type": "MobileApplication",
+      "name": "Pry",
+      "operatingSystem": "iOS",
+      "applicationCategory": "SecurityApplication",
+      "url": "https://apps.apple.com/app/pry-security-auditor/id6760623196",
+      "description": "Home and rental security auditor for Airbnb hosts, landlords, and homeowners.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "author": { "@id": "https://maxolalabs.com/#org" }
+    }
+  ]
+}
+</script>
+
+<style>
+/* =====================================================================
+   MAXOLA LABS · "Studio After Dark"
+   Night canvas, crimson + gold from Ronin, heavy Syne with an italic
+   serif accent, full-bleed gameplay, numbered chapters for each app.
+   ===================================================================== */
+@font-face { font-family: "Syne"; src: url("assets/fonts/syne.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url("assets/fonts/dm-sans.woff2") format("woff2"); font-weight: 100 1000; font-display: swap; }
+@font-face { font-family: "Instrument Serif"; src: url("assets/fonts/instrument-serif-italic.woff2") format("woff2"); font-style: italic; font-weight: 400; font-display: swap; }
+@font-face { font-family: "Syne Fallback"; src: local("Arial"), local("Helvetica"); size-adjust: 123%; ascent-override: 75%; descent-override: 22%; line-gap-override: 0%; }
+@font-face { font-family: "DM Sans Fallback"; src: local("Arial"), local("Helvetica"); size-adjust: 105%; ascent-override: 94%; descent-override: 29%; line-gap-override: 0%; }
+@font-face { font-family: "Serif Fallback"; src: local("Georgia"), local("Times New Roman"); size-adjust: 88%; }
+
+:root {
+  --bg: #08070C; --bg-2: #0D0B13; --surface: #14111B; --surface-2: #1B1724;
+  --line: rgba(255,255,255,.09); --line-2: rgba(255,255,255,.17);
+  --text: #F4F1EA; --dim: rgba(244,241,234,.74); --faint: rgba(244,241,234,.6);
+  --crimson: #E0313B; --crimson-btn: #C81F29; --gold: #E9B949; --gold-soft: #F2D38A;
+  --wt: #3FA7B5; --pry: #6FBF8A; --sb: #5BA8D5; --ml: #58D68D;
+  --fd: "Syne", "Syne Fallback", ui-sans-serif, system-ui, sans-serif;
+  --fb: "DM Sans", "DM Sans Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fs: "Instrument Serif", "Serif Fallback", Georgia, serif;
+  --gutter: clamp(20px, 4vw, 40px);
+  --max: 1280px;
+  --sec-y: clamp(88px, 11vw, 150px);
+  --ease: cubic-bezier(.2,.7,.2,1);
+  --ease-out: cubic-bezier(.16,1,.3,1);
+  --nav-h: 68px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 12px); overflow-x: clip; background: var(--bg); }
+body { font-family: var(--fb); font-size: 16px; line-height: 1.6; color: var(--dim); background: var(--bg); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; overflow-x: clip; }
+img, video { max-width: 100%; height: auto; display: block; }
+ul, ol { list-style: none; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+h1, h2, h3, h4 { font-family: var(--fd); font-weight: 700; color: var(--text); line-height: 1.02; letter-spacing: -.025em; overflow-wrap: break-word; text-wrap: balance; }
+em.s, .s { font-family: var(--fs); font-style: italic; font-weight: 400; letter-spacing: -.01em; color: var(--gold); }
+p { text-wrap: pretty; }
+::selection { background: var(--gold); color: var(--bg); }
+
+.c { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+.sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.hero-grid > *, .chapter-grid > *, .work-grid > *, .ft-grid > *, .feat-grid > *, .principles > * { min-width: 0; }
+
+:focus { outline: none; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: none; }
+
+/* Film grain over everything, very subtle */
+body::after {
+  content: ""; position: fixed; inset: -50%; z-index: 300; pointer-events: none; opacity: .05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.skip { position: absolute; left: 12px; top: -60px; z-index: 400; background: var(--gold); color: var(--bg); padding: 10px 16px; border-radius: 999px; font-weight: 700; font-size: 14px; transition: top .2s var(--ease); }
+.skip:focus { top: 12px; }
+
+/* ===== Announcement ===== */
+.announce { position: relative; z-index: 110; background: #000; color: var(--text); font-size: 13px; font-weight: 500; padding: 10px var(--gutter); text-align: center; line-height: 1.45; border-bottom: 1px solid var(--line); }
+.announce b { font-weight: 700; color: var(--gold); letter-spacing: .12em; margin-right: 10px; font-size: 11px; }
+.announce a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; white-space: nowrap; }
+.announce a:hover { color: var(--gold); }
+.announce .short { display: none; }
+
+/* ===== Nav ===== */
+.nav { position: sticky; top: 0; z-index: 100; height: var(--nav-h); margin-bottom: calc(var(--nav-h) * -1); transition: background .3s, border-color .3s, backdrop-filter .3s; border-bottom: 1px solid transparent; }
+.nav.scrolled { background: rgba(8,7,12,.78); -webkit-backdrop-filter: saturate(160%) blur(16px); backdrop-filter: saturate(160%) blur(16px); border-color: var(--line); }
+.nav-row { display: flex; align-items: center; gap: 28px; height: var(--nav-h); }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--fd); font-weight: 700; color: var(--text); letter-spacing: -.02em; flex: none; }
+.brand-mk { width: 32px; height: 32px; border-radius: 9px; background: var(--text); color: var(--bg); display: grid; place-items: center; font-size: 13px; font-weight: 700; transition: transform .35s var(--ease); }
+.brand:hover .brand-mk { transform: rotate(-8deg) scale(1.05); }
+.brand-nm { font-size: 15px; }
+.nav-links { display: flex; align-items: center; gap: 2px; margin-left: 8px; }
+.nav-links a { position: relative; display: block; padding: 8px 13px; font-size: 14px; font-weight: 500; color: var(--dim); border-radius: 999px; transition: color .2s, background .2s; }
+.nav-links a:hover { color: var(--text); background: rgba(255,255,255,.06); }
+.nav-links a[aria-current="true"] { color: var(--text); }
+.nav-links a[aria-current="true"]::after { content: ""; position: absolute; left: 50%; bottom: 3px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: var(--gold); }
+.nav-cta { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.ham, .mob { display: none; }
+
+/* ===== Buttons ===== */
+.btn {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 14px 26px;
+  font-family: var(--fb); font-size: 15px; font-weight: 600; line-height: 1.2; letter-spacing: -.005em; border-radius: 999px; border: 1px solid transparent;
+  white-space: nowrap; cursor: pointer; overflow: hidden; isolation: isolate;
+  transition: transform .25s var(--ease), background-color .2s, border-color .2s, box-shadow .25s, color .2s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0) scale(.98); }
+.btn svg { width: 16px; height: 16px; flex: none; transition: transform .25s var(--ease); }
+.btn:hover svg.arr { transform: translateX(4px); }
+.btn-crimson { background: var(--crimson-btn); color: #FFF; box-shadow: 0 14px 34px -12px rgba(224,49,59,.75), inset 0 1px 0 rgba(255,255,255,.18); }
+.btn-crimson::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.28) 50%, transparent 70%); transform: translateX(-120%); transition: transform .7s var(--ease); }
+.btn-crimson:hover { background: #D8262F; box-shadow: 0 18px 40px -12px rgba(224,49,59,.9), inset 0 1px 0 rgba(255,255,255,.2); }
+.btn-crimson:hover::before { transform: translateX(120%); }
+.btn-light { background: var(--text); color: var(--bg); }
+.btn-light:hover { background: #FFF; }
+.btn-glass { background: rgba(255,255,255,.07); color: var(--text); border-color: var(--line-2); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.btn-glass:hover { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.4); }
+.btn-sm { min-height: 40px; padding: 9px 18px; font-size: 14px; }
+
+/* ===== Hero ===== */
+.hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end; overflow: hidden; isolation: isolate; background: var(--bg); }
+.hero-media { position: absolute; inset: 0; z-index: -2; }
+.hero-media img, .hero-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 60%; }
+.hero-media video { opacity: 0; transition: opacity 1.2s var(--ease); }
+.hero-media video.ready { opacity: 1; }
+.hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(8,7,12,.92) 0%, rgba(8,7,12,.7) 36%, rgba(8,7,12,.15) 70%, rgba(8,7,12,.35) 100%),
+    linear-gradient(180deg, rgba(8,7,12,.65) 0%, rgba(8,7,12,0) 24%, rgba(8,7,12,0) 55%, var(--bg) 100%);
+}
+.hero-inner { position: relative; width: 100%; padding-top: calc(var(--nav-h) + 48px); padding-bottom: clamp(40px, 6vw, 72px); }
+.hero-copy { container-type: inline-size; max-width: 100%; }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 26px; padding: 7px 14px 7px 12px; border-radius: 999px; background: rgba(255,255,255,.06); border: 1px solid var(--line-2); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--text); }
+.eyebrow i { width: 8px; height: 8px; border-radius: 50%; background: #35C46A; box-shadow: 0 0 0 3px rgba(53,196,106,.25); animation: pulse 2.2s ease-in-out infinite; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 7px rgba(53,196,106,0); } }
+.hero-h1 { font-size: clamp(44px, 8.4vw, 124px); font-size: clamp(40px, 8.9cqi, 132px); font-weight: 800; line-height: .94; letter-spacing: -.045em; margin-bottom: 28px; }
+.hero-h1 .l { display: block; }
+.hero-h1 .s { display: inline-block; font-size: 1.12em; line-height: .8; letter-spacing: -.02em; padding-right: .06em; color: var(--gold); }
+.hero-bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px 48px; flex-wrap: wrap; }
+.hero-lead { max-width: 33em; margin-bottom: 30px; font-size: clamp(16px, 1.35vw, 19px); line-height: 1.55; color: var(--dim); }
+.hero-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.now-card {
+  display: flex; align-items: center; gap: 14px; padding: 12px 14px 12px 12px; border-radius: 18px; max-width: 360px;
+  background: rgba(14,12,20,.66); border: 1px solid var(--line-2); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+}
+.now-card img { width: 74px; height: auto; border-radius: 8px; flex: none; }
+.now-card p { font-size: 13px; line-height: 1.4; color: var(--dim); }
+.now-card p b { display: block; margin-bottom: 2px; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
+.now-card p strong { color: var(--text); font-weight: 600; }
+.media-toggle { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line-2); background: rgba(255,255,255,.06); color: var(--text); transition: background .2s; }
+.media-toggle:hover { background: rgba(255,255,255,.14); }
+.media-toggle svg { width: 14px; height: 14px; }
+.media-toggle .i-play { display: none; }
+.media-toggle[aria-pressed="true"] .i-play { display: block; }
+.media-toggle[aria-pressed="true"] .i-pause { display: none; }
+.no-js .media-toggle, .media-toggle[hidden] { display: none; }
+
+/* Load-in choreography (transform-led so text is never hidden for long) */
+.js .intro { animation: rise .9s var(--ease-out) both; }
+.js .intro.d1 { animation-delay: .08s; } .js .intro.d2 { animation-delay: .16s; } .js .intro.d3 { animation-delay: .26s; } .js .intro.d4 { animation-delay: .36s; }
+@keyframes rise { from { opacity: .001; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+
+/* ===== Stats band ===== */
+.stats { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--bg-2); }
+.stats dl { display: grid; grid-template-columns: repeat(4, 1fr); }
+.stats dl > div { display: flex; flex-direction: column; gap: 6px; padding: 34px 28px; border-left: 1px solid var(--line); }
+.stats dl > div:first-child { border-left: 0; padding-left: 0; }
+.stats dd { order: 1; font-family: var(--fd); font-size: clamp(38px, 4.6vw, 64px); font-weight: 800; line-height: 1; letter-spacing: -.04em; color: var(--text); }
+.stats dd .s { font-size: .95em; }
+.stats dt { order: 2; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); }
+
+/* ===== Marquee ===== */
+.marquee { position: relative; display: flex; align-items: center; gap: 0; overflow: hidden; padding: 22px 0; border-bottom: 1px solid var(--line); -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marquee-track { display: flex; flex: none; gap: 0; animation: marquee 42s linear infinite; }
+.marquee:hover .marquee-track, .marquee.paused .marquee-track { animation-play-state: paused; }
+.marquee ul { display: flex; flex: none; align-items: center; }
+.marquee li { display: inline-flex; align-items: center; gap: 28px; padding-right: 28px; font-family: var(--fd); font-size: clamp(20px, 2.2vw, 30px); font-weight: 700; letter-spacing: -.02em; color: var(--text); white-space: nowrap; }
+.marquee li::after { content: "✦"; font-size: .55em; color: var(--crimson); }
+.marquee li:nth-child(3n+2) { font-family: var(--fs); font-style: italic; font-weight: 400; color: var(--gold); letter-spacing: 0; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee-wrap { position: relative; }
+.marquee-pause { position: absolute; right: var(--gutter); top: 50%; z-index: 2; transform: translateY(-50%); width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: var(--bg); border: 1px solid var(--line-2); color: var(--text);  box-shadow: 0 0 22px 18px var(--bg); }
+.marquee-pause svg { width: 12px; height: 12px; }
+.marquee-pause .i-play { display: none; }
+.marquee-pause[aria-pressed="true"] .i-play { display: block; }
+.marquee-pause[aria-pressed="true"] .i-pause { display: none; }
+.no-js .marquee-pause { display: none; }
+
+/* ===== Section headers ===== */
+.sec { padding: var(--sec-y) 0; position: relative; }
+.kicker { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 18px; font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
+.kicker::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+.sh { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 56px; flex-wrap: wrap; margin-bottom: clamp(40px, 6vw, 72px); }
+.sh-left { flex: 1 1 560px; max-width: 820px; }
+.sh h2 { font-size: clamp(36px, 4.8vw, 68px); letter-spacing: -.04em; font-weight: 800; }
+.sh h2 .s { font-size: 1.08em; letter-spacing: -.01em; }
+.sh > p { flex: 0 1 380px; font-size: 16.5px; line-height: 1.6; }
+
+/* ===== Chapters (one per app) ===== */
+.chapter { position: relative; }
+.chapter + .chapter { margin-top: clamp(24px, 3vw, 40px); }
+.ch-num { display: block; font-family: var(--fd); font-size: clamp(72px, 10vw, 150px); font-weight: 800; line-height: .8; letter-spacing: -.06em; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.24); margin-bottom: 18px; user-select: none; }
+.ch-panel {
+  --accent: var(--gold); --mx: 70%; --my: 30%;
+  position: relative; overflow: hidden; isolation: isolate; border-radius: 32px; background: var(--surface); border: 1px solid var(--line);
+}
+.ch-panel::before { /* cursor spotlight */
+  content: ""; position: absolute; inset: 0; z-index: -1; opacity: .9; pointer-events: none;
+  background: radial-gradient(600px circle at var(--mx) var(--my), color-mix(in srgb, var(--accent) 22%, transparent), transparent 60%);
+  transition: opacity .3s;
+}
+.chapter-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(24px, 4vw, 64px); padding: clamp(36px, 5vw, 72px); }
+.chapter.flip .ch-copy { order: 2; }
+.ch-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.ch-meta span { padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--text); background: rgba(255,255,255,.06); border: 1px solid var(--line); }
+.ch-meta .live { color: #0B1A10; background: #6FD69A; border-color: transparent; }
+.ch-meta .live::before { content: "● "; font-size: .8em; }
+.ch-copy { container-type: inline-size; }
+.ch-title { overflow-wrap: normal; font-size: clamp(34px, 4.4vw, 64px); font-size: clamp(32px, 9.4cqi, 76px); font-weight: 800; letter-spacing: -.045em; margin-bottom: 10px; }
+.ch-tag { margin-bottom: 22px; font-family: var(--fs); font-style: italic; font-size: clamp(22px, 2.2vw, 30px); line-height: 1.15; color: var(--accent); }
+.ch-desc { max-width: 32em; margin-bottom: 26px; font-size: 16.5px; line-height: 1.6; }
+.ch-feats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; margin-bottom: 32px; padding: 22px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.ch-feats li { display: flex; gap: 10px; font-size: 14.5px; line-height: 1.45; color: var(--text); }
+.ch-feats li::before { content: ""; flex: none; width: 6px; height: 6px; margin-top: .55em; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+.ch-btns { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+.ch-visual { position: relative; display: grid; place-items: center; min-height: 520px; }
+.ch-visual::before { content: ""; position: absolute; width: 78%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--accent) 45%, transparent), transparent 65%); filter: blur(20px); opacity: .7; }
+.ch-visual::after { content: ""; position: absolute; width: 62%; aspect-ratio: 1; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); }
+.phone {
+  position: relative; z-index: 1; height: min(560px, 70vw); aspect-ratio: 9 / 19.5; padding: 8px; border-radius: 44px;
+  background: linear-gradient(145deg, #2A2733, #0B0A10); box-shadow: 0 50px 90px -30px rgba(0,0,0,.9), inset 0 0 0 1px rgba(255,255,255,.14), 0 0 0 1px rgba(0,0,0,.6);
+  transform: rotate(-4deg); transition: transform .8s var(--ease-out);
+}
+.chapter.flip .phone { transform: rotate(4deg); }
+.ch-panel:hover .phone { transform: rotate(0) translateY(-8px); }
+.phone .screen { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 36px; background: #111; }
+.phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.float-chip {
+  position: absolute; z-index: 2; padding: 12px 16px; border-radius: 16px; font-size: 13px; line-height: 1.35; color: var(--dim);
+  background: rgba(20,17,27,.82); border: 1px solid var(--line-2); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 20px 40px -20px rgba(0,0,0,.8);
+}
+.float-chip b { display: block; font-family: var(--fd); font-size: 20px; font-weight: 800; letter-spacing: -.02em; color: var(--text); }
+.float-chip.a { left: 2%; top: 18%; }
+.float-chip.b { right: 2%; bottom: 16%; }
+
+/* Ronin chapter: cinematic card */
+.ch-ronin { --accent: var(--crimson); background: #0B0911; }
+.feat-bg { position: absolute; inset: 0 0 auto 0; height: 820px; z-index: -2; }
+.feat-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 30%; }
+.feat-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,9,17,.96) 0%, rgba(11,9,17,.78) 42%, rgba(11,9,17,.2) 100%), linear-gradient(180deg, rgba(11,9,17,0) 50%, #0B0911 100%); }
+.feat-grid { display: grid; grid-template-columns: .95fr 1.05fr; gap: 32px; align-items: center; padding: clamp(36px, 5vw, 72px) clamp(36px, 5vw, 72px) 36px; }
+.feat-logo { margin: 0 0 14px -6px; line-height: 0; }
+.feat-logo img { width: min(400px, 100%); filter: drop-shadow(0 10px 30px rgba(0,0,0,.6)); }
+.feat-tagline { margin-bottom: 20px; font-family: var(--fs); font-style: italic; font-size: clamp(24px, 2.4vw, 32px); line-height: 1.15; color: var(--gold); }
+.feat-lead { max-width: 31em; margin-bottom: 24px; font-size: 16.5px; line-height: 1.6; }
+.feat-stats { display: flex; gap: 36px; padding: 20px 0; margin-bottom: 24px; border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); }
+.feat-stats div { display: flex; flex-direction: column; }
+.feat-stats dd { order: 1; font-family: var(--fd); font-size: 40px; font-weight: 800; line-height: 1; letter-spacing: -.04em; color: var(--text); }
+.feat-stats dt { order: 2; margin-top: 8px; font-size: 11.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); }
+.feat-list { display: grid; gap: 10px; margin-bottom: 30px; }
+.feat-list li { display: flex; gap: 12px; font-size: 15px; line-height: 1.5; color: var(--text); }
+.feat-list li::before { content: ""; flex: none; width: 7px; height: 7px; margin-top: .6em; background: var(--crimson); transform: rotate(45deg); box-shadow: 0 0 10px rgba(224,49,59,.7); }
+.feat-note { margin-top: 16px; font-size: 13px; color: var(--faint); }
+.feat-note a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+.feat-note a:hover { color: var(--gold); }
+.feat-phones { position: relative; aspect-ratio: 1.25 / 1; }
+.feat-phones img { position: absolute; filter: drop-shadow(0 34px 44px rgba(0,0,0,.65)); transition: transform .9s var(--ease-out); }
+.feat-phones .p-back  { width: 78%; right: -4%; top: 2%; transform: rotate(4deg); opacity: .92; }
+.feat-phones .p-mid   { width: 78%; left: -6%; top: 26%; transform: rotate(-3deg); }
+.feat-phones .p-front { width: 86%; left: 10%; bottom: 0; }
+.ch-ronin:hover .p-back { transform: rotate(6deg) translateY(-10px); }
+.ch-ronin:hover .p-mid { transform: rotate(-5deg) translateX(-10px); }
+.ch-ronin:hover .p-front { transform: translateY(-6px); }
+
+.feat-road { padding: 12px 0 36px; }
+.feat-road-head { display: flex; justify-content: space-between; align-items: end; gap: 16px 24px; padding: 0 clamp(36px, 5vw, 72px); margin-bottom: 18px; }
+.feat-sub { margin-bottom: 8px; font-family: var(--fd); font-size: 22px; font-weight: 800; letter-spacing: -.02em; color: var(--text); }
+.feat-road-head p { max-width: 540px; font-size: 14.5px; line-height: 1.5; }
+.scroller-btns { display: flex; gap: 8px; flex: none; }
+.scroller-btns button { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; background: rgba(255,255,255,.06); border: 1px solid var(--line-2); color: var(--text); transition: background .2s, opacity .2s, transform .2s var(--ease); }
+.scroller-btns button:hover:not([aria-disabled="true"]) { background: rgba(255,255,255,.16); transform: translateY(-1px); }
+.scroller-btns button[aria-disabled="true"] { opacity: .3; cursor: default; }
+.scroller-btns svg { width: 18px; height: 18px; }
+.no-js .scroller-btns { display: none; }
+.feat-stages-wrap { position: relative; }
+.feat-stages-wrap::before, .feat-stages-wrap::after { content: ""; position: absolute; top: 0; bottom: 18px; width: 64px; z-index: 2; pointer-events: none; transition: opacity .25s; }
+.feat-stages-wrap::before { left: 0; background: linear-gradient(90deg, #0B0911, transparent); opacity: 0; }
+.feat-stages-wrap::after { right: 0; background: linear-gradient(270deg, #0B0911, transparent); }
+.feat-stages-wrap.mid::before { opacity: 1; }
+.feat-stages-wrap.at-end::after { opacity: 0; }
+.feat-stages { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; padding: 4px clamp(36px, 5vw, 72px) 18px; scroll-padding: 0 clamp(36px, 5vw, 72px); scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.25) transparent; }
+.feat-stages:focus-visible { outline-offset: -2px; border-radius: 12px; }
+.feat-stage { flex: 0 0 340px; scroll-snap-align: start; min-width: 0; }
+.feat-stage figure { position: relative; overflow: hidden; height: 100%; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); transition: border-color .3s, transform .4s var(--ease); }
+.feat-stage figure:hover { border-color: var(--line-2); transform: translateY(-4px); }
+.feat-stage .media { aspect-ratio: 21 / 9; overflow: hidden; background: var(--surface-2); }
+.feat-stage img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--ease); }
+.feat-stage figure:hover img { transform: scale(1.06); }
+.feat-stage figcaption { padding: 14px 16px 16px; }
+.feat-stage b { display: block; font-family: var(--fd); font-size: 17px; font-weight: 800; letter-spacing: -.01em; color: var(--text); }
+.feat-stage b em { font-style: normal; color: #FF6A71; margin-right: 8px; }
+.feat-stage small { display: block; margin-top: 4px; font-size: 13px; line-height: 1.4; color: var(--faint); }
+.feat-stage .soon { position: absolute; top: 10px; left: 10px; z-index: 3; padding: 5px 10px; border-radius: 999px; font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--bg); background: var(--gold); }
+.feat-shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding: 8px clamp(36px, 5vw, 72px) clamp(36px, 5vw, 64px); }
+.feat-shots figure { text-align: center; }
+.feat-shots img { width: 100%; filter: drop-shadow(0 20px 28px rgba(0,0,0,.55)); transition: transform .6s var(--ease); }
+.feat-shots figure:hover img { transform: translateY(-6px); }
+.feat-shots figcaption { margin-top: 10px; font-size: 13px; font-weight: 600; letter-spacing: .04em; color: var(--faint); }
+
+/* Workshop (in development) */
+.workshop { margin-top: clamp(56px, 7vw, 96px); }
+.workshop-h { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; font-family: var(--fd); font-size: 22px; font-weight: 800; letter-spacing: -.02em; color: var(--text); }
+.workshop-h i { width: 9px; height: 9px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 4px rgba(233,185,73,.18); }
+.work-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.mini { --accent: var(--sb); --mx: 50%; --my: 50%; position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: 150px 1fr; gap: 26px; align-items: center; padding: 26px; border-radius: 26px; background: var(--surface); border: 1px solid var(--line); transition: border-color .3s, transform .4s var(--ease); }
+.mini:hover { border-color: var(--line-2); transform: translateY(-4px); }
+.mini::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(420px circle at var(--mx) var(--my), color-mix(in srgb, var(--accent) 18%, transparent), transparent 60%); pointer-events: none; }
+.mini .phone { height: 300px; padding: 5px; border-radius: 30px; transform: rotate(-3deg); }
+.mini .phone .screen { border-radius: 25px; }
+.mini:hover .phone { transform: rotate(0) translateY(-4px); }
+.mini h4 { margin-bottom: 4px; font-size: 28px; font-weight: 800; letter-spacing: -.035em; }
+.mini .tag { margin-bottom: 12px; font-family: var(--fs); font-style: italic; font-size: 20px; line-height: 1.2; color: var(--accent); }
+.mini p.d { margin-bottom: 14px; font-size: 14.5px; line-height: 1.55; }
+.mini ul { display: grid; gap: 6px; margin-bottom: 18px; }
+.mini li { display: flex; gap: 9px; font-size: 13.5px; line-height: 1.4; color: var(--text); }
+.mini li::before { content: ""; flex: none; width: 5px; height: 5px; margin-top: .55em; border-radius: 50%; background: var(--accent); }
+.mini .soon { display: inline-block; margin-bottom: 14px; padding: 5px 11px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--bg); background: var(--gold); }
+.mini-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* ===== Roadmap ===== */
+.roadmap { background: var(--bg-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.lineup-card { overflow: hidden; border-radius: 24px; background: var(--surface); border: 1px solid var(--line); }
+.lineup-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.lineup-table th, .lineup-table td { padding: 16px 8px; border-bottom: 1px solid var(--line); text-align: center; vertical-align: middle; }
+.lineup-table thead th { padding: 16px 8px; background: rgba(255,255,255,.03); font-size: 11.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); }
+.lineup-table thead th:first-child, .lineup-table tbody th { width: 220px; padding-left: 26px; text-align: left; }
+.lineup-table tbody th { font-family: var(--fd); font-size: 17px; font-weight: 700; color: var(--text); letter-spacing: -.01em; }
+.lineup-table tbody th small { display: block; margin-top: 3px; font-family: var(--fb); font-size: 11.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); }
+.lineup-table tbody tr:last-child > * { border-bottom: 0; }
+.lineup-table tbody tr { transition: background .2s; }
+.lineup-table tbody tr:hover { background: rgba(255,255,255,.025); }
+.lineup-table td.now { background: rgba(233,185,73,.06); }
+.mile { display: inline-block; padding: 6px 13px; border-radius: 999px; font-family: var(--fd); font-size: 12.5px; font-weight: 700; line-height: 1; white-space: nowrap; }
+.mile.shipped { background: var(--text); color: var(--bg); }
+.mile.wip { background: var(--gold); color: #2A1B04; }
+.mile.planned { color: var(--dim); border: 1px dashed rgba(255,255,255,.3); }
+.lineup-legend { display: flex; flex-wrap: wrap; gap: 10px 24px; padding: 16px 26px; border-top: 1px solid var(--line); background: rgba(255,255,255,.02); }
+.lineup-legend span { display: inline-flex; align-items: center; gap: 8px; font-size: 11.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
+.lineup-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 999px; }
+.lineup-legend .shipped { background: var(--text); }
+.lineup-legend .wip { background: var(--gold); }
+.lineup-legend .planned { border: 1px dashed rgba(255,255,255,.35); }
+.lineup-legend .nowk { background: rgba(233,185,73,.3); border-radius: 3px; }
+
+/* ===== Principles ===== */
+.principles { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+.principles li { position: relative; padding: 40px 36px 44px 0; border-bottom: 1px solid var(--line); transition: background .3s; }
+.principles li:not(:nth-child(3n+1)) { padding-left: 36px; border-left: 1px solid var(--line); }
+.principles .n { display: block; margin-bottom: 22px; font-family: var(--fs); font-style: italic; font-size: 44px; line-height: 1; color: var(--gold); }
+.principles .k { display: block; margin-bottom: 10px; font-size: 11.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+.principles h3 { margin-bottom: 12px; font-size: 24px; font-weight: 800; letter-spacing: -.03em; }
+.principles p { font-size: 15px; line-height: 1.6; }
+
+/* ===== Contact ===== */
+.contact { overflow: hidden; }
+.contact-inner { position: relative; text-align: center; padding: clamp(40px, 6vw, 80px) 0; }
+.contact-inner::before { content: ""; position: absolute; left: 50%; top: 50%; z-index: -1; width: min(900px, 120%); aspect-ratio: 1.6; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgba(224,49,59,.2), rgba(233,185,73,.08) 50%, transparent 75%); filter: blur(10px); }
+.contact h2 { margin: 0 auto 22px; max-width: 14ch; font-size: clamp(44px, 7.4vw, 112px); font-weight: 800; letter-spacing: -.05em; line-height: .95; }
+.contact h2 .s { font-size: 1.06em; }
+.contact .lead { max-width: 520px; margin: 0 auto 36px; font-size: 17px; line-height: 1.6; }
+.cta-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.copy-status { min-height: 1.5em; margin-top: 16px; font-size: 14px; font-weight: 500; color: var(--gold-soft); }
+.no-js .copy-btn { display: none; }
+
+/* ===== Footer ===== */
+footer { position: relative; overflow: hidden; padding: 80px 0 32px; border-top: 1px solid var(--line); background: #050408; }
+.ft-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 56px; }
+.ft-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.ft-mk { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 10px; background: var(--text); color: var(--bg); font-family: var(--fd); font-size: 15px; font-weight: 700; }
+.ft-name { font-family: var(--fd); font-size: 17px; font-weight: 700; color: var(--text); }
+.ft-blurb { max-width: 320px; font-size: 14px; line-height: 1.6; color: var(--faint); }
+.ft-col h2 { margin-bottom: 16px; font-family: var(--fb); font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--text); }
+.ft-col ul { display: grid; gap: 6px; }
+.ft-col a { display: inline-block; padding: 3px 0; font-size: 14px; color: var(--faint); transition: color .2s; }
+.ft-col a:hover { color: var(--text); }
+.ft-word { display: block; width: 100%; height: auto; margin: 0 0 28px; overflow: visible; user-select: none; }
+.ft-word text { font-family: var(--fd); font-size: 120px; font-weight: 800; letter-spacing: -6px; fill: none; stroke: rgba(255,255,255,.16); stroke-width: 1; }
+.ft-bot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 13px; color: var(--faint); }
+
+/* ===== Media states ===== */
+.media-load { position: relative; }
+.media-load::before { content: ""; position: absolute; inset: 0; z-index: 0; background: linear-gradient(100deg, transparent 20%, rgba(255,255,255,.07) 50%, transparent 80%) 0 0 / 200% 100%; animation: shimmer 1.4s linear infinite; }
+.media-load img { position: relative; z-index: 1; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+[data-fallback].is-broken img { visibility: hidden; }
+[data-fallback].is-broken::after { content: attr(data-fallback); position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; padding: 12px; text-align: center; font-family: var(--fd); font-size: 15px; font-weight: 700; color: var(--dim); }
+[data-fallback].is-broken::before { animation: none; }
+
+/* ===== Reveal ===== */
+.js .reveal { opacity: 0; transform: translateY(36px); transition: opacity .9s var(--ease-out), transform .9s var(--ease-out); transition-delay: var(--d, 0s); }
+.js .reveal.in { opacity: 1; transform: none; }
+
+/* Scroll-linked drift on phones, where the browser supports it */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ch-visual .phone-wrap { animation: drift linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }
+    @keyframes drift { from { transform: translateY(50px); } to { transform: translateY(-50px); } }
+  }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 1100px) {
+  .principles { grid-template-columns: 1fr 1fr; }
+  .principles li, .principles li:not(:nth-child(3n+1)) { padding: 36px 28px 40px 0; border-left: 0; }
+  .principles li:nth-child(2n) { padding-left: 28px; border-left: 1px solid var(--line); }
+  .work-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 980px) {
+  :root { --nav-h: 64px; }
+  .nav-links { display: none; }
+  .js .ham { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,.06); border: 1px solid var(--line-2); }
+  .ham span, .ham span::before, .ham span::after { display: block; width: 16px; height: 1.6px; border-radius: 2px; background: var(--text); transition: transform .25s var(--ease), opacity .2s; }
+  .ham span { position: relative; }
+  .ham span::before, .ham span::after { content: ""; position: absolute; left: 0; }
+  .ham span::before { top: -5px; } .ham span::after { top: 5px; }
+  .ham[aria-expanded="true"] span { background: transparent; }
+  .ham[aria-expanded="true"] span::before { transform: translateY(5px) rotate(45deg); }
+  .ham[aria-expanded="true"] span::after { transform: translateY(-5px) rotate(-45deg); }
+  .js .mob { display: block; position: absolute; top: 100%; left: 0; right: 0; z-index: 99; padding: 8px var(--gutter) 24px; background: rgba(8,7,12,.97); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); }
+  .js .mob[hidden] { display: none; }
+  .nav:has(.mob:not([hidden])) { background: rgba(8,7,12,.97); }
+  .mob ul { display: grid; padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--line); }
+  .mob li a { display: block; padding: 13px 4px; font-family: var(--fd); font-size: 24px; font-weight: 700; letter-spacing: -.02em; color: var(--text); border-radius: 8px; }
+  .mob li a[aria-current="true"] { color: var(--gold); }
+  .mob .btn { width: 100%; }
+  .no-js .nav { position: relative; height: auto; margin-bottom: 0; background: var(--bg); }
+  .no-js .nav-row { height: auto; flex-wrap: wrap; padding: 12px 0; gap: 8px 16px; }
+  .no-js .nav-links { display: flex; flex-wrap: wrap; order: 3; width: 100%; margin: 0; }
+
+  .hero-bottom { align-items: flex-start; }
+  .stats dl { grid-template-columns: 1fr 1fr; }
+  .stats dl > div { padding: 26px 22px; }
+  .stats dl > div:nth-child(odd) { border-left: 0; padding-left: 0; }
+  .stats dl > div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+  .chapter-grid { grid-template-columns: 1fr; }
+  .chapter.flip .ch-copy { order: 0; }
+  .ch-visual { min-height: 0; padding: 20px 0 10px; }
+  .feat-grid { grid-template-columns: 1fr; }
+  .feat-bg { height: 700px; }
+  .feat-phones { width: 100%; max-width: 640px; margin: 8px auto 0; }
+  .feat-stage { flex-basis: 300px; }
+  .feat-shots { grid-template-columns: 1fr 1fr; }
+  .feat-shots figure:last-child { grid-column: 1 / -1; width: 50%; justify-self: center; }
+  .lineup-table thead th:first-child, .lineup-table tbody th { width: 150px; padding-left: 18px; }
+  .ft-grid { grid-template-columns: 1fr 1fr; gap: 36px; }
+}
+@media (max-width: 640px) {
+  .announce { font-size: 12.5px; }
+  .announce .long { display: none; }
+  .announce .short { display: inline; }
+  .brand-nm { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .nav-row { gap: 12px; }
+  .nav-cta .btn-glass { display: none; }
+  .hero { min-height: 0; }
+  .hero-media img, .hero-media video { object-position: 58% 50%; }
+  .hero::before { background: linear-gradient(180deg, rgba(8,7,12,.55) 0%, rgba(8,7,12,.2) 24%, rgba(8,7,12,.55) 48%, rgba(8,7,12,.94) 72%, var(--bg) 100%); }
+  .hero-inner { padding-top: calc(var(--nav-h) + 38vh); padding-bottom: 36px; }
+  .eyebrow { margin-bottom: 18px; font-size: 11px; }
+  .hero-h1 { margin-bottom: 20px; letter-spacing: -.04em; font-size: clamp(34px, 11.4cqi, 56px); }
+  .hero-h1 .l { display: inline; }
+  .hero-lead { margin-bottom: 24px; }
+  .hero-btns .btn { flex: 1 1 100%; }
+  .now-card { max-width: none; width: 100%; }
+  .stats dd { font-size: 40px; }
+  .stats dt { font-size: 11px; }
+  .marquee-pause { right: 8px; }
+  .sh h2 { font-size: clamp(34px, 10vw, 46px); }
+  .ch-panel { border-radius: 24px; }
+  .chapter-grid { padding: 30px 22px; }
+  .ch-feats { grid-template-columns: 1fr; }
+  .ch-btns .btn { flex: 1 1 auto; }
+  .phone { height: min(480px, 112vw); border-radius: 38px; }
+  .phone .screen { border-radius: 31px; }
+  .float-chip { padding: 10px 12px; font-size: 12px; }
+  .float-chip b { font-size: 17px; }
+  .float-chip.a { left: -2%; top: 12%; }
+  .float-chip.b { right: -2%; bottom: 10%; }
+  .feat-grid { padding: 32px 22px 8px; }
+  .feat-bg { height: 600px; }
+  .feat-bg img { object-position: 70% 20%; }
+  .feat-bg::after { background: linear-gradient(180deg, rgba(11,9,17,.5) 0%, rgba(11,9,17,.9) 42%, #0B0911 100%); }
+  .feat-logo img { width: 270px; }
+  .feat-stats { gap: 22px; }
+  .feat-stats dd { font-size: 30px; }
+  .feat-stats dt { font-size: 10.5px; }
+  .feat-btns .btn { flex: 1 1 100%; white-space: normal; text-align: center; }
+  .feat-road-head { padding: 0 22px; }
+  .scroller-btns { display: none; }
+  .feat-stages { padding: 4px 22px 16px; scroll-padding: 0 22px; gap: 12px; }
+  .feat-stages-wrap::before, .feat-stages-wrap::after { width: 22px; }
+  .feat-stage { flex-basis: 82%; }
+  .feat-phones .p-mid { left: -1%; }
+  .feat-phones .p-back { right: -1%; }
+  .feat-shots { grid-template-columns: 1fr; gap: 16px; padding: 4px 22px 32px; }
+  .feat-shots figure:last-child { width: auto; }
+  .mini { grid-template-columns: 1fr; text-align: left; padding: 24px 22px; }
+  .mini .phone { height: 320px; justify-self: center; }
+  .principles { grid-template-columns: 1fr; }
+  .principles li, .principles li:not(:nth-child(3n+1)), .principles li:nth-child(2n) { padding: 30px 0 34px; border-left: 0; }
+  .principles .n { margin-bottom: 14px; font-size: 38px; }
+
+  .lineup-table, .lineup-table tbody, .lineup-table tr, .lineup-table th, .lineup-table td { display: block; }
+  .lineup-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .lineup-table tbody tr { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; padding: 16px; border-bottom: 1px solid var(--line); }
+  .lineup-table tbody tr:last-child { border-bottom: 0; }
+  .lineup-table tbody th { grid-column: 1 / -1; width: auto; padding: 0 0 6px; border: 0; }
+  .lineup-table td { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 2px; border: 0; border-radius: 10px; background: rgba(255,255,255,.04); }
+  .lineup-table td.now { background: rgba(233,185,73,.12); }
+  .lineup-table td::before { content: attr(data-q); font-size: 10px; font-weight: 700; letter-spacing: .04em; color: var(--faint); white-space: nowrap; }
+  .mile { padding: 5px 8px; font-size: 11px; }
+  .ft-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
+  .ft-grid > :first-child { grid-column: 1 / -1; }
+}
+@media (max-width: 380px) {
+  .stats dd { font-size: 34px; }
+  .lineup-table tbody tr { gap: 4px; padding: 14px 12px; }
+  .mile { padding: 4px 6px; font-size: 10.5px; }
+  .ft-grid { grid-template-columns: 1fr; }
+  .mini .phone { height: 280px; }
+}
+@media (hover: none) { .ch-panel::before, .mini::before { opacity: .5; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  .js .reveal, .js .intro { opacity: 1; transform: none; }
+  .marquee-track { animation: none; }
+  .marquee ul[aria-hidden="true"] { display: none; }
+  .marquee { -webkit-mask-image: none; mask-image: none; }
+  .marquee-track { flex: 1 1 100%; width: 100%; }
+  .marquee ul:first-child { flex: 1 1 100%; flex-wrap: wrap; justify-content: center; row-gap: 8px; padding: 0 var(--gutter); }
+  .marquee-pause { display: none; }
+  body::after { display: none; }
+}
+@media print {
+  .announce, .nav, .hero-media, .marquee-wrap, .scroller-btns, .cta-btns, .skip, body::after { display: none !important; }
+  body, .hero, .stats, footer { background: #FFF; color: #000; }
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="announce" role="region" aria-label="Announcement">
+  <b>OUT NOW</b><span class="long">Ronin: Samurai Shadow Blade is live on iPhone, and Chapter 1 is free. </span><span class="short">Ronin is out now on iPhone. </span><a href="https://apps.apple.com/app/id6845735538" target="_blank" rel="noopener">Get it on the App Store<span class="sr-only"> (opens in a new tab)</span> →</a>
+</div>
+
+<header class="nav" id="nav">
+  <div class="c">
+    <div class="nav-row">
+      <a class="brand" href="#top"><span class="brand-mk" aria-hidden="true">ML</span><span class="brand-nm">Maxola Labs</span><span class="sr-only">, back to top</span></a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="#work">Work</a></li>
+          <li><a href="#ronin">Ronin</a></li>
+          <li><a href="#roadmap">Roadmap</a></li>
+          <li><a href="#principles">Principles</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-cta">
+        <a href="#contact" class="btn btn-glass btn-sm">Get in touch</a>
+        <a href="https://apps.apple.com/app/id6845735538" target="_blank" rel="noopener" class="btn btn-light btn-sm">Get Ronin<span class="sr-only"> on the App Store (opens in a new tab)</span></a>
+        <button class="ham" id="ham" type="button" aria-expanded="false" aria-controls="mob"><span aria-hidden="true"></span><span class="sr-only">Menu</span></button>
+      </div>
+    </div>
+  </div>
+  <div class="mob" id="mob" hidden>
+    <nav aria-label="Mobile">
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#ronin">Ronin</a></li>
+        <li><a href="#roadmap">Roadmap</a></li>
+        <li><a href="#principles">Principles</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a href="https://apps.apple.com/app/id6845735538" target="_blank" rel="noopener" class="btn btn-crimson">Get Ronin free on the App Store<span class="sr-only"> (opens in a new tab)</span></a>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- ===== Hero ===== -->
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="hero-media" aria-hidden="true">
+    <img src="assets/images/hero-poster.webp" srcset="assets/images/hero-poster-640.webp 640w, assets/images/hero-poster.webp 1280w" sizes="100vw" width="1280" height="720" alt="" fetchpriority="high" decoding="async">
+    <video id="hero-video" muted loop playsinline preload="none" width="1280" height="720" data-src="assets/video/hero.mp4" data-src-sm="assets/video/hero-640.mp4"></video>
+  </div>
+
+  <div class="c hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow intro"><i aria-hidden="true"></i>Independent iOS studio · Tampa, FL</p>
+      <h1 class="hero-h1 intro d1" id="hero-title"><span class="l">Purpose-built</span> <span class="l">apps. <span class="s">No shortcuts.</span></span></h1>
+    </div>
+    <div class="hero-bottom">
+      <div class="intro d2">
+        <p class="hero-lead">Maxola Labs builds focused apps for investors, homeowners, gamers, and power users who refuse to settle. Native Swift, zero dependencies, shipped with care.</p>
+        <div class="hero-btns">
+          <a href="https://apps.apple.com/app/id6845735538" target="_blank" rel="noopener" class="btn btn-crimson">Play Ronin free<span class="sr-only"> on the App Store (opens in a new tab)</span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a href="#work" class="btn btn-glass">Explore the apps</a>
+        </div>
+      </div>
+      <div class="now-card intro d3">
+        <img src="assets/images/ronin/ronin-logo-520.webp" width="520" height="237" alt="" decoding="async">
+        <p><b>Now playing</b><strong>Ronin: Samurai Shadow Blade</strong> · out now, free on iPhone. Real gameplay in the background.</p>
+        <button class="media-toggle" id="media-toggle" type="button" aria-pressed="false" aria-controls="hero-video">
+          <svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true"><rect x="3" y="2" width="3" height="10" rx="1" fill="currentColor"/><rect x="8" y="2" width="3" height="10" rx="1" fill="currentColor"/></svg>
+          <svg class="i-play" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2.5v9l7.5-4.5z" fill="currentColor"/></svg>
+          <span class="sr-only">Pause background video</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Stats ===== -->
+<section class="stats" aria-label="Studio at a glance">
+  <div class="c">
+    <dl>
+      <div class="reveal"><dt>Apps live on the App Store</dt><dd>3</dd></div>
+      <div class="reveal" style="--d:.08s"><dt>Native Swift</dt><dd>100<span class="s">%</span></dd></div>
+      <div class="reveal" style="--d:.16s"><dt>Third-party SDKs</dt><dd>0</dd></div>
+      <div class="reveal" style="--d:.24s"><dt>Free stages in Ronin</dt><dd>7</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ===== Marquee ===== -->
+<div class="marquee-wrap">
+  <div class="marquee" id="marquee">
+    <div class="marquee-track">
+      <ul aria-label="Technology we build with">
+        <li>Swift 6</li><li>SwiftUI</li><li>SpriteKit</li><li>StoreKit 2</li><li>CryptoKit</li><li>CoreBluetooth</li><li>Network.framework</li><li>Swift Concurrency</li><li>GameController</li><li>MapKit</li><li>Keychain</li><li>SEC EDGAR API</li><li>Cloudflare Workers</li>
+      </ul>
+      <ul aria-hidden="true">
+        <li>Swift 6</li><li>SwiftUI</li><li>SpriteKit</li><li>StoreKit 2</li><li>CryptoKit</li><li>CoreBluetooth</li><li>Network.framework</li><li>Swift Concurrency</li><li>GameController</li><li>MapKit</li><li>Keychain</li><li>SEC EDGAR API</li><li>Cloudflare Workers</li>
+      </ul>
+    </div>
+  </div>
+  <button class="marquee-pause" id="marquee-pause" type="button" aria-pressed="false" aria-controls="marquee">
+    <svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true"><rect x="3" y="2" width="3" height="10" rx="1" fill="currentColor"/><rect x="8" y="2" width="3" height="10" rx="1" fill="currentColor"/></svg>
+    <svg class="i-play" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2.5v9l7.5-4.5z" fill="currentColor"/></svg>
+    <span class="sr-only">Pause scrolling list</span>
+  </button>
+</div>
+
+<!-- ===== Work ===== -->
+<section class="sec" id="work" aria-labelledby="work-title">
+  <div class="c">
+    <div class="sh reveal">
+      <div class="sh-left">
+        <p class="kicker">Selected work</p>
+        <h2 id="work-title">Three apps live. <span class="s">More on the way.</span></h2>
+      </div>
+      <p>Each one solves a specific problem for a specific person. None of them ship until they meet a principal-engineer bar for quality.</p>
+    </div>
+
+    <!-- 01 Ronin -->
+    <article class="chapter reveal" id="ronin" aria-labelledby="ronin-title">
+      <span class="ch-num" aria-hidden="true">01</span>
+      <div class="ch-panel ch-ronin" data-spot>
+        <div class="feat-bg" aria-hidden="true">
+          <img src="assets/images/ronin/title-1200.webp" srcset="assets/images/ronin/title-800.webp 800w, assets/images/ronin/title-1200.webp 1200w, assets/images/ronin/title.webp 2000w" sizes="(max-width: 1320px) 100vw, 1280px" width="1200" height="514" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="feat-grid">
+          <div class="feat-copy">
+            <div class="ch-meta"><span class="live">Out now</span><span>Game</span><span>Free on iPhone</span></div>
+            <h3 class="feat-logo" id="ronin-title"><img src="assets/images/ronin/ronin-logo-760.webp" srcset="assets/images/ronin/ronin-logo-520.webp 520w, assets/images/ronin/ronin-logo-760.webp 760w" sizes="(max-width: 640px) 270px, 400px" width="760" height="347" alt="Ronin: Samurai Shadow Blade" loading="lazy" decoding="async"></h3>
+            <p class="feat-tagline">One blade. One road. No master.</p>
+            <p class="feat-lead">Thirteen years old, one wooden sword, and a road full of oni. Ronin: Samurai Shadow Blade is a hand-illustrated side-scrolling brawler set in a mythic feudal Japan, inspired by the life of Miyamoto Musashi. A rival who never forgave him, a master who won't stop knocking him down, and a demon that somehow knows his name.</p>
+            <dl class="feat-stats">
+              <div><dt>Free stages</dt><dd>7</dd></div>
+              <div><dt>More coming</dt><dd>14</dd></div>
+              <div><dt>Ads</dt><dd>0</dd></div>
+            </dl>
+            <ul class="feat-list">
+              <li>Slash combos, heavy cuts, dodges and counters built for touch, with game-controller support in battle</li>
+              <li>Chapter 1 is free: seven illustrated stages, from a village duel at thirteen to a warlord's castle under a blood-red moon</li>
+              <li>A yokai halfway through every stage, a rival at the end, and every boss has something to say first</li>
+              <li>Every victory teaches Kage something new, from throwing knives to the rope dart and Musashi's two-sword style</li>
+              <li>A new Daily Challenge every day, a Survival Dojo, tasks, grades and Honor ranks to climb</li>
+              <li>Easy to Oni difficulty, progress synced with iCloud. No ads, no accounts, no tracking</li>
+            </ul>
+            <div class="ch-btns feat-btns">
+              <a href="https://apps.apple.com/app/id6845735538" target="_blank" rel="noopener" class="btn btn-crimson">Download free on the App Store<span class="sr-only"> (opens in a new tab)</span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              <a href="ronin/support.html" class="btn btn-glass">Support<span class="sr-only"> for Ronin</span></a>
+            </div>
+            <p class="feat-note">iPhone · iOS 17 or later · US, Canada and Mexico · <a href="ronin/privacy.html">Privacy policy</a></p>
+          </div>
+          <div class="feat-phones">
+            <img class="p-back" src="assets/images/ronin/phone-hd-miyako-800.webp" srcset="assets/images/ronin/phone-hd-miyako-800.webp 800w, assets/images/ronin/phone-hd-miyako.webp 1500w" sizes="(max-width: 980px) 70vw, 500px" width="1500" height="752" alt="Kage leaps over a White Heron swordsman on a lantern-lit street in Miyako" loading="lazy" decoding="async">
+            <img class="p-mid" src="assets/images/ronin/phone-hd-village-800.webp" srcset="assets/images/ronin/phone-hd-village-800.webp 800w, assets/images/ronin/phone-hd-village.webp 1500w" sizes="(max-width: 980px) 70vw, 500px" width="1500" height="752" alt="Kage duels Kurogane Hayato in the village square" loading="lazy" decoding="async">
+            <img class="p-front" src="assets/images/ronin/phone-hd-forest-800.webp" srcset="assets/images/ronin/phone-hd-forest-800.webp 800w, assets/images/ronin/phone-hd-forest.webp 1500w" sizes="(max-width: 980px) 80vw, 560px" width="1500" height="752" alt="Kage fights the Great Kappa with two swords in the cedar forest" loading="lazy" decoding="async">
+          </div>
+        </div>
+
+        <div class="feat-road">
+          <div class="feat-road-head">
+            <div>
+              <h4 class="feat-sub" id="road-title">The road</h4>
+              <p>Chapter 1, The Serpent's Road, follows Jiro from a thirteen-year-old with a wooden sword to Kage, the shadow. Chapters 2 and 3 are coming soon.</p>
+            </div>
+            <div class="scroller-btns">
+              <button type="button" data-dir="-1" aria-controls="stages" aria-disabled="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5L5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Previous stages</span></button>
+              <button type="button" data-dir="1" aria-controls="stages"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Next stages</span></button>
+            </div>
+          </div>
+          <div class="feat-stages-wrap">
+            <ol class="feat-stages" id="stages" tabindex="0" aria-labelledby="road-title">
+              <li class="feat-stage"><figure><div class="media media-load" data-fallback="The Challenge"><img src="assets/images/ronin/stage-1-640.webp" width="640" height="274" alt="Village square with market stalls and a castle on the hill" loading="lazy" decoding="async"></div><figcaption><b><em>01</em>The Challenge</b><small>A duel in the village square</small></figcaption></figure></li>
+              <li class="feat-stage"><figure><div class="media media-load" data-fallback="Forest Demon"><img src="assets/images/ronin/stage-2-640.webp" width="640" height="274" alt="Misty cedar forest at dusk with a mossy shrine" loading="lazy" decoding="async"></div><figcaption><b><em>02</em>Forest Demon</b><small>Cedar woods at dusk, where a great kappa waits</small></figcaption></figure></li>
+              <li class="feat-stage"><figure><div class="media media-load" data-fallback="Kurogahara"><img src="assets/images/ronin/stage-3-640.webp" width="640" height="274" alt="Burning battlefield under a red sun" loading="lazy" decoding="async"></div><figcaption><b><em>03</em>Kurogahara</b><small>A war lost in smoke and fire</small></figcaption></figure></li>
+              <li class="feat-stage"><figure><div class="media media-load" data-fallback="The Mountain Road"><img src="assets/images/ronin/stage-4-640.webp" width="640" height="274" alt="Mountain shrine beside a waterfall at dawn" loading="lazy" decoding="async"></div><figcaption><b><em>04</em>The Mountain Road</b><small>Healing, and a harder kind of training</small></figcaption></figure></li>
+              <li class="feat-stage"><figure><div class="media media-load" data-fallback="Miyako"><img src="assets/images/ronin/stage-5-640.webp" width="640" height="274" alt="Lantern-lit capital street at night with cherry blossoms" loading="lazy" decoding="async"></div><figcaption><b><em>05</em>Miyako</b><small>The capital, and its proudest sword school</small></figcaption></figure></li>
+              <li class="feat-stage"><figure><div class="media media-load" data-fallback="The Lone Pine"><img src="assets/images/ronin/stage-6-640.webp" width="640" height="274" alt="Giant pine beside a red temple gate before dawn" loading="lazy" decoding="async"></div><figcaption><b><em>06</em>The Lone Pine</b><small>An ambush at the temple hill</small></figcaption></figure></li>
+              <li class="feat-stage"><figure><div class="media media-load" data-fallback="The Serpent's Keep"><img src="assets/images/ronin/stage-7-640.webp" width="640" height="274" alt="Warlord's castle courtyard under a blood-red moon" loading="lazy" decoding="async"></div><figcaption><b><em>07</em>The Serpent's Keep</b><small>Akuma, and a voice that knows his name</small></figcaption></figure></li>
+              <li class="feat-stage"><figure><span class="soon">Coming soon</span><div class="media media-load" data-fallback="The Black Tide"><img src="assets/images/ronin/stage-8-640.webp" width="640" height="274" alt="Moonlit harbour docks with a black-sailed ship at anchor" loading="lazy" decoding="async"></div><figcaption><b><em>Ch. 2</em>The Black Tide</b><small>Seven stages on a pirate coast</small></figcaption></figure></li>
+              <li class="feat-stage"><figure><span class="soon">Coming soon</span><div class="media media-load" data-fallback="The White Silence"><img src="assets/images/ronin/stage-15-640.webp" width="640" height="274" alt="Snowbound village gate below mountains in a blizzard" loading="lazy" decoding="async"></div><figcaption><b><em>Ch. 3</em>The White Silence</b><small>Seven stages in the frozen north</small></figcaption></figure></li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="feat-shots">
+          <figure><img src="assets/images/ronin/phone-map-800.webp" srcset="assets/images/ronin/phone-map-800.webp 800w, assets/images/ronin/phone-map.webp 1500w" sizes="(max-width: 640px) 90vw, (max-width: 980px) 45vw, 380px" width="1500" height="752" alt="Stage-select map painted on parchment with seven landmarks" loading="lazy" decoding="async"><figcaption>Choose your path</figcaption></figure>
+          <figure><img src="assets/images/ronin/phone-hd-plain-800.webp" srcset="assets/images/ronin/phone-hd-plain-800.webp 800w, assets/images/ronin/phone-hd-plain.webp 1500w" sizes="(max-width: 640px) 90vw, (max-width: 980px) 45vw, 380px" width="1500" height="752" alt="Kage leaps as the blue oni charges across the black plain of Kurogahara" loading="lazy" decoding="async"><figcaption>Kurogahara</figcaption></figure>
+          <figure><img src="assets/images/ronin/phone-title-800.webp" srcset="assets/images/ronin/phone-title-800.webp 800w, assets/images/ronin/phone-title.webp 1500w" sizes="(max-width: 640px) 90vw, (max-width: 980px) 45vw, 380px" width="1500" height="752" alt="Ronin title screen: a lone ronin on a cliff under a red moon" loading="lazy" decoding="async"><figcaption>Title screen</figcaption></figure>
+        </div>
+      </div>
+    </article>
+
+    <!-- 02 WatchTower -->
+    <article class="chapter reveal" id="watchtower" aria-labelledby="wt-title">
+      <span class="ch-num" aria-hidden="true">02</span>
+      <div class="ch-panel" style="--accent: var(--wt)" data-spot>
+        <div class="chapter-grid">
+          <div class="ch-copy">
+            <div class="ch-meta"><span class="live">Live</span><span>Finance</span><span>Free</span></div>
+            <h3 class="ch-title" id="wt-title">WatchTower</h3>
+            <p class="ch-tag">Hedge fund intelligence.</p>
+            <p class="ch-desc">Watch what Buffett, Wood, and Ackman are buying. Real-time SEC 13F analysis, congressional trades, and corporate VC activity in one calm, clear iOS app.</p>
+            <ul class="ch-feats">
+              <li>SEC 13F filings, decoded and visualized</li>
+              <li>Live congressional trade tracker</li>
+              <li>Corporate VC activity feed</li>
+              <li>TradingView chart integration</li>
+            </ul>
+            <div class="ch-btns">
+              <a href="https://apps.apple.com/app/watchtowerhq/id6756628455" target="_blank" rel="noopener" class="btn btn-light">Download<span class="sr-only"> WatchTower on the App Store (opens in a new tab)</span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              <a href="privacy.html" class="btn btn-glass">Privacy<span class="sr-only"> policy for WatchTower</span></a>
+            </div>
+          </div>
+          <div class="ch-visual">
+            <div class="phone-wrap">
+              <div class="phone"><div class="screen" data-fallback="WatchTower"><img src="assets/images/app-screenshot-600.webp" srcset="assets/images/app-screenshot-360.webp 360w, assets/images/app-screenshot-600.webp 600w" sizes="(max-width: 640px) 220px, 260px" width="600" height="1305" alt="WatchTower home screen showing hedge fund holdings" loading="lazy" decoding="async"></div></div>
+            </div>
+            <p class="float-chip a" aria-hidden="true"><b>13F</b>filings, decoded</p>
+            <p class="float-chip b" aria-hidden="true"><b>Congress</b>trades, tracked</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 03 Pry -->
+    <article class="chapter flip reveal" id="pry" aria-labelledby="pry-title">
+      <span class="ch-num" aria-hidden="true">03</span>
+      <div class="ch-panel" style="--accent: var(--pry)" data-spot>
+        <div class="chapter-grid">
+          <div class="ch-copy">
+            <div class="ch-meta"><span class="live">Live</span><span>Security</span><span>Free + Pro</span></div>
+            <h3 class="ch-title" id="pry-title">Pry</h3>
+            <p class="ch-tag">Home &amp; rental security.</p>
+            <p class="ch-desc">Know exactly what's on your property's network. Built for Airbnb hosts, landlords, and homeowners who want real peace of mind between guests.</p>
+            <ul class="ch-feats">
+              <li>WiFi scan with device risk grading</li>
+              <li>Smart lock &amp; Bluetooth detection</li>
+              <li>Plain-English security reports</li>
+              <li>Property walkthrough logging</li>
+            </ul>
+            <div class="ch-btns">
+              <a href="https://apps.apple.com/app/pry-security-auditor/id6760623196" target="_blank" rel="noopener" class="btn btn-light">Download<span class="sr-only"> Pry on the App Store (opens in a new tab)</span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              <a href="pry/privacy.html" class="btn btn-glass">Privacy<span class="sr-only"> policy for Pry</span></a>
+            </div>
+          </div>
+          <div class="ch-visual">
+            <div class="phone-wrap">
+              <div class="phone"><div class="screen" data-fallback="Pry"><img src="assets/images/pry-screenshot-600.webp" srcset="assets/images/pry-screenshot-360.webp 360w, assets/images/pry-screenshot-600.webp 600w" sizes="(max-width: 640px) 220px, 260px" width="600" height="1306" alt="Pry security report for a rental property" loading="lazy" decoding="async"></div></div>
+            </div>
+            <p class="float-chip a" aria-hidden="true"><b>WiFi</b>devices, risk-graded</p>
+            <p class="float-chip b" aria-hidden="true"><b>Plain English</b>security reports</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- In the workshop -->
+    <div class="workshop">
+      <h3 class="workshop-h reveal"><i aria-hidden="true"></i>In the workshop</h3>
+      <div class="work-grid">
+        <article class="mini reveal" style="--accent: var(--sb)" aria-labelledby="sb-title" data-spot>
+          <div class="phone"><div class="screen" data-fallback="ShoreBreak"><img src="assets/images/shorebreak-screenshot-360.webp" srcset="assets/images/shorebreak-screenshot-360.webp 360w, assets/images/shorebreak-screenshot-600.webp 600w" sizes="150px" width="360" height="783" alt="ShoreBreak beach forecast with tide and swell" loading="lazy" decoding="async"></div></div>
+          <div>
+            <span class="soon">Coming soon</span>
+            <h4 id="sb-title">ShoreBreak</h4>
+            <p class="tag">Surf, skim &amp; beach forecast.</p>
+            <p class="d">A clean forecast app for surfers, skimboarders, and beach-goers: tide windows, swell, wind, and spot conditions without the noise.</p>
+            <ul><li>Live tide and swell forecasts</li><li>Wind, wave height &amp; spot ratings</li><li>Favorite beaches and skim spots</li><li>Hourly conditions, plain English</li></ul>
+            <div class="mini-btns">
+              <a href="#contact" class="btn btn-glass btn-sm">Get notified<span class="sr-only"> about ShoreBreak</span></a>
+              <a href="shorebreak/privacy.html" class="btn btn-glass btn-sm">Privacy<span class="sr-only"> policy for ShoreBreak</span></a>
+            </div>
+          </div>
+        </article>
+        <article class="mini reveal" style="--accent: var(--ml); --d:.1s" aria-labelledby="ml-title" data-spot>
+          <div class="phone"><div class="screen" data-fallback="MeshLink"><img src="assets/images/meshlink-screenshot-360.webp" srcset="assets/images/meshlink-screenshot-360.webp 360w, assets/images/meshlink-screenshot-600.webp 600w" sizes="150px" width="360" height="783" alt="MeshLink off-grid chat room" loading="lazy" decoding="async"></div></div>
+          <div>
+            <span class="soon">Coming soon</span>
+            <h4 id="ml-title">MeshLink</h4>
+            <p class="tag">Off-grid mesh messenger.</p>
+            <p class="d">Encrypted messaging with no internet, no servers, and no phone number. Phones form a Bluetooth mesh, with a LoRa bridge for long-range, off-grid range.</p>
+            <ul><li>End-to-end encryption (Noise XX)</li><li>Rotating callsigns, never your identity</li><li>Bluetooth LE mesh + LoRa bridging</li><li>Ephemeral rooms, verified contacts</li></ul>
+            <div class="mini-btns">
+              <a href="#contact" class="btn btn-glass btn-sm">Get notified<span class="sr-only"> about MeshLink</span></a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Roadmap ===== -->
+<section class="roadmap sec" id="roadmap" aria-labelledby="roadmap-title">
+  <div class="c">
+    <div class="sh reveal">
+      <div class="sh-left">
+        <p class="kicker">Release calendar</p>
+        <h2 id="roadmap-title">From the <span class="s">lineup.</span></h2>
+      </div>
+      <p>What's shipped, what's in the water, and what's coming next. Updated as the work progresses.</p>
+    </div>
+    <div class="lineup-card reveal">
+      <table class="lineup-table">
+        <caption class="sr-only">Release milestones by quarter for each Maxola Labs app</caption>
+        <thead>
+          <tr><th scope="col">App</th><th scope="col">Q1 '26</th><th scope="col">Q2 '26</th><th scope="col">Q3 '26</th><th scope="col">Q4 '26</th><th scope="col">Q1 '27<span class="sr-only"> (current quarter)</span></th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">WatchTower<small>Live · v1.2</small></th><td data-q="Q1 '26"><span class="mile shipped">v1.2</span></td><td data-q="Q2 '26"><span class="mile wip">v1.3</span></td><td data-q="Q3 '26"><span class="mile planned">v2.0</span></td><td data-q="Q4 '26"></td><td data-q="Q1 '27" class="now"></td></tr>
+          <tr><th scope="row">Pry<small>Live · v1.0</small></th><td data-q="Q1 '26"><span class="mile shipped">v1.0</span></td><td data-q="Q2 '26"><span class="mile wip">v2.0</span></td><td data-q="Q3 '26"></td><td data-q="Q4 '26"></td><td data-q="Q1 '27" class="now"></td></tr>
+          <tr><th scope="row">Ronin<small>Live · v1.0</small></th><td data-q="Q1 '26"></td><td data-q="Q2 '26"></td><td data-q="Q3 '26"></td><td data-q="Q4 '26"><span class="mile shipped">Beta</span></td><td data-q="Q1 '27" class="now"><span class="mile shipped">v1.0</span></td></tr>
+          <tr><th scope="row">ShoreBreak<small>In development</small></th><td data-q="Q1 '26"></td><td data-q="Q2 '26"></td><td data-q="Q3 '26"><span class="mile planned">Beta</span></td><td data-q="Q4 '26"><span class="mile planned">v1.0</span></td><td data-q="Q1 '27" class="now"></td></tr>
+          <tr><th scope="row">MeshLink<small>In development</small></th><td data-q="Q1 '26"></td><td data-q="Q2 '26"><span class="mile wip">Build</span></td><td data-q="Q3 '26"><span class="mile planned">Beta</span></td><td data-q="Q4 '26"><span class="mile planned">v1.0</span></td><td data-q="Q1 '27" class="now"></td></tr>
+        </tbody>
+      </table>
+      <p class="lineup-legend" aria-hidden="true"><span><i class="shipped"></i>Shipped</span><span><i class="wip"></i>In progress</span><span><i class="planned"></i>Planned</span><span><i class="nowk"></i>This quarter</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Principles ===== -->
+<section class="sec" id="principles" aria-labelledby="principles-title">
+  <div class="c">
+    <div class="sh reveal">
+      <div class="sh-left">
+        <p class="kicker">How we work</p>
+        <h2 id="principles-title">Principal-engineer quality. <span class="s">No shortcuts.</span></h2>
+      </div>
+      <p>Every app is built like it's going to last. That means native code, careful architecture, honest pricing, and quiet attention to detail.</p>
+    </div>
+    <ol class="principles">
+      <li class="reveal"><span class="n" aria-hidden="true">01</span><span class="k">Native first</span><h3>Swift &amp; SwiftUI</h3><p>Every app is built in pure Swift and SwiftUI. No React Native. No Flutter. No cross-platform compromises. Native performance, native feel.</p></li>
+      <li class="reveal" style="--d:.08s"><span class="n" aria-hidden="true">02</span><span class="k">Zero deps</span><h3>No third-party SDKs</h3><p>No analytics trackers. No ad networks. No questionable libraries. Every line of code is intentional and auditable.</p></li>
+      <li class="reveal" style="--d:.16s"><span class="n" aria-hidden="true">03</span><span class="k">Privacy by design</span><h3>On-device by default</h3><p>Processing happens on-device wherever possible. No accounts. No data collection. Privacy is the architecture, not a feature.</p></li>
+      <li class="reveal"><span class="n" aria-hidden="true">04</span><span class="k">Production grade</span><h3>Built to last</h3><p>Modular MVVM, Swift 6 concurrency, full accessibility. Code shipped to a principal-engineer standard, not a startup-MVP one.</p></li>
+      <li class="reveal" style="--d:.08s"><span class="n" aria-hidden="true">05</span><span class="k">Honest pricing</span><h3>Useful free tiers</h3><p>Clear pricing. No dark patterns. Free tiers are genuinely useful, and Pro features are worth what they cost.</p></li>
+      <li class="reveal" style="--d:.16s"><span class="n" aria-hidden="true">06</span><span class="k">Always shipping</span><h3>Living products</h3><p>Apps aren't projects, they're products. Regular updates, honest changelogs, and continuous response to real user feedback.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===== Contact ===== -->
+<section class="contact sec" id="contact" aria-labelledby="contact-title">
+  <div class="c">
+    <div class="contact-inner reveal">
+      <p class="kicker">Get in touch</p>
+      <h2 id="contact-title">Questions or <span class="s">feedback?</span></h2>
+      <p class="lead">Found a bug, have a feature request, or just want to tell us how you're using one of the apps? We read every message.</p>
+      <div class="cta-btns">
+        <a href="mailto:contact@maxolalabs.com" class="btn btn-light">contact@maxolalabs.com<svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <button type="button" class="btn btn-glass copy-btn" data-copy="contact@maxolalabs.com">Copy email</button>
+      </div>
+      <p class="copy-status" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="c">
+    <svg class="ft-word" viewBox="0 0 1000 118" aria-hidden="true" focusable="false"><text x="2" y="98" textLength="996" lengthAdjust="spacingAndGlyphs">Maxola Labs</text></svg>
+    <div class="ft-grid">
+      <div>
+        <p class="ft-brand"><span class="ft-mk" aria-hidden="true">ML</span><span class="ft-name">Maxola Labs LLC</span></p>
+        <p class="ft-blurb">Independent iOS studio based in Tampa, FL. Building focused apps for investors, homeowners, gamers, and power users.</p>
+      </div>
+      <nav class="ft-col" aria-labelledby="ft-apps">
+        <h2 id="ft-apps">Apps</h2>
+        <ul>
+          <li><a href="#ronin">Ronin</a></li>
+          <li><a href="#watchtower">WatchTower</a></li>
+          <li><a href="#pry">Pry</a></li>
+          <li><a href="#work">ShoreBreak</a></li>
+          <li><a href="#work">MeshLink</a></li>
+        </ul>
+      </nav>
+      <nav class="ft-col" aria-labelledby="ft-legal">
+        <h2 id="ft-legal">Support &amp; legal</h2>
+        <ul>
+          <li><a href="ronin/support.html">Ronin Support</a></li>
+          <li><a href="ronin/privacy.html">Ronin Privacy</a></li>
+          <li><a href="privacy.html">WatchTower Privacy</a></li>
+          <li><a href="pry/privacy.html">Pry Privacy</a></li>
+          <li><a href="shorebreak/privacy.html">ShoreBreak Privacy</a></li>
+        </ul>
+      </nav>
+      <nav class="ft-col" aria-labelledby="ft-contact">
+        <h2 id="ft-contact">Contact</h2>
+        <ul>
+          <li><a href="mailto:contact@maxolalabs.com">contact@maxolalabs.com</a></li>
+          <li><a href="https://apps.apple.com/us/developer/maxola-labs-llc/id1861873095" target="_blank" rel="noopener">All apps on the App Store<span class="sr-only"> (opens in a new tab)</span></a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="ft-bot">
+      <p>© <span id="yr">2027</span> Maxola Labs LLC. All rights reserved.</p>
+      <p>Built in Swift. Shipped with care.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var mqReduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var reduce = mqReduce.matches;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  var yr = $('#yr'); if (yr) yr.textContent = new Date().getFullYear();
+
+  // Nav goes solid once you leave the top of the hero
+  var nav = $('#nav');
+  var onScroll = function () { if (nav) nav.classList.toggle('scrolled', window.scrollY > 24); };
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // Hero video: loads after the page, never under reduced motion or Save-Data; pausable
+  var vid = $('#hero-video'), tog = $('#media-toggle');
+  var saveData = navigator.connection && navigator.connection.saveData;
+  function setPaused(p) {
+    if (!vid || !tog) return;
+    tog.setAttribute('aria-pressed', p ? 'true' : 'false');
+    $('.sr-only', tog).textContent = p ? 'Play background video' : 'Pause background video';
+    if (p) vid.pause(); else if (vid.src) vid.play().catch(function () {});
+  }
+  if (vid && tog) {
+    if (reduce || saveData) { tog.hidden = true; }
+    else {
+      var start = function () {
+        vid.src = window.innerWidth < 760 ? vid.dataset.srcSm : vid.dataset.src;
+        vid.addEventListener('canplay', function () { vid.classList.add('ready'); }, { once: true });
+        vid.addEventListener('error', function () { tog.hidden = true; }, { once: true });
+        vid.play().catch(function () { tog.hidden = true; });
+      };
+      if (document.readyState === 'complete') setTimeout(start, 300); else window.addEventListener('load', function () { setTimeout(start, 300); });
+      tog.addEventListener('click', function () { setPaused(tog.getAttribute('aria-pressed') !== 'true'); });
+      // Save battery when the hero is off screen
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (!vid.src || tog.getAttribute('aria-pressed') === 'true') return; if (e.isIntersecting) vid.play().catch(function () {}); else vid.pause(); });
+      }).observe(vid);
+    }
+  }
+
+  // Marquee pause control (hover also pauses)
+  var mq = $('#marquee'), mqBtn = $('#marquee-pause');
+  if (mq && mqBtn) mqBtn.addEventListener('click', function () {
+    var p = mqBtn.getAttribute('aria-pressed') !== 'true';
+    mqBtn.setAttribute('aria-pressed', p ? 'true' : 'false');
+    $('.sr-only', mqBtn).textContent = p ? 'Play scrolling list' : 'Pause scrolling list';
+    mq.classList.toggle('paused', p);
+  });
+
+  // Mobile menu
+  var ham = $('#ham'), mob = $('#mob');
+  function setMenu(open, focusBack) {
+    if (!ham || !mob) return;
+    ham.setAttribute('aria-expanded', open ? 'true' : 'false');
+    mob.hidden = !open;
+    if (open) { var f = $('a', mob); if (f) f.focus(); } else if (focusBack) ham.focus();
+  }
+  if (ham && mob) {
+    ham.addEventListener('click', function () { setMenu(ham.getAttribute('aria-expanded') !== 'true'); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !mob.hidden) setMenu(false, true); });
+    document.addEventListener('click', function (e) { if (!mob.hidden && !mob.contains(e.target) && !ham.contains(e.target)) setMenu(false); });
+    $$('a', mob).forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+    window.matchMedia('(min-width: 981px)').addEventListener('change', function (m) { if (m.matches) setMenu(false); });
+  }
+
+  // In-page links move focus to the target, for keyboard and screen reader users
+  $$('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var id = a.getAttribute('href').slice(1); if (!id) return;
+      var t = document.getElementById(id); if (!t) return;
+      if (!t.hasAttribute('tabindex')) t.setAttribute('tabindex', '-1');
+      setTimeout(function () { t.focus({ preventScroll: true }); }, reduce ? 0 : 500);
+    });
+  });
+
+  // Scrollspy
+  if ('IntersectionObserver' in window) {
+    var links = $$('.nav-links a, .mob a[href^="#"]'), map = {};
+    links.forEach(function (a) { var id = a.getAttribute('href').slice(1); (map[id] = map[id] || []).push(a); });
+    map.top = [];
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        links.forEach(function (a) { a.removeAttribute('aria-current'); });
+        (map[e.target.id] || []).forEach(function (a) { a.setAttribute('aria-current', 'true'); });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    Object.keys(map).forEach(function (id) { var s = document.getElementById(id); if (s) spy.observe(s); });
+  }
+
+  // Cursor spotlight on panels (fine pointers only)
+  if (window.matchMedia('(pointer: fine)').matches && !reduce) {
+    $$('[data-spot]').forEach(function (el) {
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect();
+        el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+  }
+
+  // Stage scroller
+  var track = $('#stages'), wrap = track && track.parentElement;
+  if (track) {
+    var prev = $('.scroller-btns [data-dir="-1"]'), next = $('.scroller-btns [data-dir="1"]');
+    var update = function () {
+      var max = track.scrollWidth - track.clientWidth - 2, atStart = track.scrollLeft <= 2, atEnd = track.scrollLeft >= max;
+      wrap.classList.toggle('at-end', atEnd); wrap.classList.toggle('mid', !atStart);
+      if (prev) prev.setAttribute('aria-disabled', atStart ? 'true' : 'false');
+      if (next) next.setAttribute('aria-disabled', atEnd ? 'true' : 'false');
+    };
+    $$('.scroller-btns button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (b.getAttribute('aria-disabled') === 'true') return;
+        var card = $('.feat-stage', track), step = card ? card.getBoundingClientRect().width + 16 : 340;
+        track.scrollBy({ left: step * Number(b.dataset.dir), behavior: reduce ? 'auto' : 'smooth' });
+      });
+    });
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update); update();
+  }
+
+  // Loading state: drop the shimmer once each image arrives (or fails)
+  $$('.media-load img').forEach(function (img) {
+    var done = function () { img.parentElement.classList.remove('media-load'); };
+    if (img.complete) done(); else { img.addEventListener('load', done); img.addEventListener('error', done); }
+  });
+
+  // Copy email with announced success / failure
+  var copyBtn = $('.copy-btn'), status = $('.copy-status');
+  if (copyBtn && status) copyBtn.addEventListener('click', function () {
+    var text = copyBtn.dataset.copy, t;
+    var ok = function () { status.textContent = 'Email address copied.'; copyBtn.textContent = 'Copied'; clearTimeout(t); t = setTimeout(function () { copyBtn.textContent = 'Copy email'; }, 2400); };
+    var fail = function () { status.textContent = "Couldn't copy automatically. The address is " + text + '.'; };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(ok, fail); else fail();
+  });
+
+  // Scroll reveal (anything already on screen at load stays visible)
+  if (!reduce && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.06, rootMargin: '0px 0px -6% 0px' });
+    $$('.reveal').forEach(function (el) {
+      if (el.getBoundingClientRect().top < window.innerHeight) { el.classList.add('in'); return; }
+      io.observe(el);
+    });
+  } else {
+    $$('.reveal').forEach(function (el) { el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>
